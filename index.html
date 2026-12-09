@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Puppaccino: cafetería solidaria. Elegí tu café favorito, hacé tu pedido online y retiralo en el local.">
+  <meta name="keywords" content="Puppaccino, cafetería, café, retiro en local, adopción de perros">
+  <meta name="author" content="Puppaccino">
+  <meta name="theme-color" content="#f3d1a5">
+  <title>Puppaccino | Café, cariño y segundas oportunidades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Titan+One&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="assets/icono.ico">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="#inicio" aria-label="Puppaccino, ir al inicio">🐾 Puppaccino 🐾</a>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#adopta">Adoptá</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="cart-link" href="#carrito" aria-label="Ver carrito">🛒 Carrito <span id="cart-count"
+        aria-live="polite">0</span></a>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">CAFÉ CON CAUSA 🐶</p>
+        <h1>Tazas llenas y colas felices.</h1>
+        <p>Somos un refugio para los amantes del buen café y los animales. Cada taza que disfrutás nos ayuda a darles
+          una segunda oportunidad.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn">☕ Hacé tu pedido</a>
+          <a href="#adopta" class="btn btn-outline">🐾 Adoptá un amiguito</a>
+        </div>
+        <p class="pickup-note">📍 Comprá online y retiralo en nuestro local. ¡Sin envíos!</p>
+      </div>
+      <div class="hero-image"><img src="assets/logo_del_banner.png"
+          alt="Perrito dibujado en la espuma de una taza de café"></div>
+    </section>
+
+    <section id="menu" class="menu-seccion">
+      <p class="eyebrow">HECHO CON AMOR</p>
+      <h2>☕ NUESTRA CAFETERÍA ☕</h2>
+      <div class="section-heading">
+        <h3>Algo rico que también ayuda</h3>
+        <p>Elegí tus favoritos. Parte de lo recaudado se destina al cuidado de nuestros animales.</p>
+      </div>
+      <p id="api-status" class="api-status" role="status"></p>
+      <div id="products-container" class="flex-container" aria-live="polite">
+        <article class="menu-card"><img src="assets/Cappu.png" alt="Cappuccino">
+          <div class="product-info">
+            <h3>Puppaccino</h3>
+            <p>Espresso, leche vaporizada y una suave capa de espuma.</p><strong>$ 2.800</strong><button
+              class="btn add-to-cart" data-id="puppaccino">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="menu-card"><img src="assets/Frappe.png" alt="Frappé">
+          <div class="product-info">
+            <h3>Ladrido Helado</h3>
+            <p>Bebida fría y cremosa con leche y dulce de leche.</p><strong>$ 3.200</strong><button
+              class="btn add-to-cart" data-id="ladrido-helado">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="menu-card"><img src="assets/Galletitas.png" alt="Galletitas caseras">
+          <div class="product-info">
+            <h3>Guau-lletitas</h3>
+            <p>Galletitas de manteca caseras sabor vainilla y chocolate.</p><strong>$ 1.500</strong><button
+              class="btn add-to-cart" data-id="guau-lletitas">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="menu-card"><img src="assets/brownie.png" alt="Brownie de chocolate">
+          <div class="product-info">
+            <h3>Pug-nie</h3>
+            <p>Brownie de chocolate, ideal para acompañar tu café.</p><strong>$ 1.900</strong><button
+              class="btn add-to-cart" data-id="pug-nie">Agregar al carrito</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="carrito" class="cart-section">
+      <p class="eyebrow">TU PEDIDO</p>
+      <h2>🛒 Tu carrito</h2>
+      <p>Revisá los productos y elegí cuántos querés antes de confirmar.</p>
+      <div class="cart-panel">
+        <div id="cart-items" class="cart-items">
+          <p class="empty-cart">Todavía no agregaste productos.</p>
+        </div>
+        <div class="cart-summary">
+          <p>Modalidad <strong>Retiro en el local</strong></p>
+          <p class="cart-total">Total: <strong id="cart-total">$ 0</strong></p>
+          <button id="checkout-button" class="btn" type="button" disabled>Continuar con el pedido</button>
+          <button id="clear-cart" class="text-button" type="button">Vaciar carrito</button>
+        </div>
+      </div>
+
+      <form action="https://formspree.io/f/mpprwqog" method="POST" id="checkout-form" class="formulario checkout-form"
+        hidden>
+        <h3>Datos para retirar tu pedido</h3>
+        <p>Completá tus datos para coordinar el retiro.</p>
+        <input type="hidden" name="_subject" value="Nuevo pedido Puppaccino">
+        <input type="hidden" name="modalidad" value="Retiro en el local">
+        <input type="hidden" id="order-items-field" name="detalle_pedido">
+        <input type="hidden" id="order-total-field" name="total_pedido">
+        <label for="customer-name">Nombre y apellido</label>
+        <input id="customer-name" name="nombre" type="text" required minlength="2">
+        <label for="customer-phone">Teléfono</label>
+        <input id="customer-phone" name="telefono" type="tel" required>
+        <label for="pickup-time">Horario de retiro</label>
+        <select id="pickup-time" name="horario_retiro" required>
+          <option value="">Seleccioná un horario</option>
+          <option>10:00 a 11:00</option>
+          <option>11:00 a 12:00</option>
+          <option>16:00 a 17:00</option>
+          <option>17:00 a 18:00</option>
+          <option>18:00 a 19:00</option>
+        </select>
+        <label for="order-notes">Aclaraciones</label>
+        <textarea id="order-notes" name="aclaraciones" rows="3"></textarea>
+        <button class="btn" type="submit">
+          Confirmar pedido para retirar
+        </button>
+      </form>
+      <div id="order-message" class="order-message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="adopta" class="adopta-seccion">
+      <p class="eyebrow">AMOR QUE TRANSFORMA</p>
+      <h2>🐶 ADOPTÁ UN AMIGUITO 🐾</h2>
+      <div class="section-heading">
+        <h3>Conocé a nuestros huéspedes</h3>
+        <p>Todos ellos están esperando encontrar una familia que les dé mucho amor.</p>
+      </div>
+      <div class="grid-container">
+        <article class="perro-card"><img src="assets/toro.jpg" alt="Toro, perro rescatado">
+          <div class="perro-info">
+            <h3>Toro</h3>
+            <p><strong>Edad:</strong> 14 años</p>
+            <p>Un grandote tranquilo y cariñoso. Ama las caminatas y estar acompañado.</p>
+          </div>
+        </article>
+        <article class="perro-card"><img src="assets/Morita.jpg" alt="Morita, perrita rescatada">
+          <div class="perro-info">
+            <h3>Morita</h3>
+            <p><strong>Edad:</strong> 8 años</p>
+            <p>Tranquila, mimosa y muy compañera. Le encanta dormir al sol y recibir caricias.</p>
+          </div>
+        </article>
+        <article class="perro-card"><img src="assets/coco.jpg" alt="Coco, perro rescatado">
+          <div class="perro-info">
+            <h3>Coco</h3>
+            <p><strong>Edad:</strong> 8 años</p>
+            <p>Juguetón, curioso y lleno de energía. Es ideal para una familia activa.</p>
+          </div>
+        </article>
+        <article class="perro-card"><img src="assets/ruki2.jpg" alt="Rutrioshka, perrita rescatada">
+          <div class="perro-info">
+            <h3>Rutrioshka</h3>
+            <p><strong>Edad:</strong> 12 años</p>
+            <p>Dulce, divertida y súper sociable. Se lleva muy bien con otros perros.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="nosotros" class="nosotros">
+      <div class="nosotros-imagen"><img src="assets/cafeteria.png" alt="Interior cálido de la cafetería Puppaccino">
+      </div>
+      <div class="nosotros-content">
+        <p class="eyebrow">SOBRE NOSOTROS</p>
+        <h2>Mucho más que una cafetería</h2>
+        <p>Puppaccino nació con una idea sencilla: crear un espacio donde disfrutar de un buen café también pueda
+          cambiar una vida.</p>
+        <p>Trabajamos junto a refugios y voluntarios para brindarles cuidado a perros rescatados mientras esperan
+          encontrar una familia.</p>
+        <p>Parte de lo recaudado en nuestra cafetería se destina a alimento, atención veterinaria y cuidados para
+          nuestros huéspedes.</p>
+      </div>
+    </section>
+
+    <section id="resenas" class="resenas">
+      <p class="eyebrow">NUESTRA COMUNIDAD</p>
+      <h2>♡ Historias que dejan huella ♡</h2>
+      <div class="section-heading">
+        <p>Algunos momentos compartidos por quienes visitaron nuestro café y encontraron un nuevo amigo.</p>
+      </div>
+      <div class="resenas-grid">
+        <article class="resena-card"><img src="assets/ClienteCappuchino.png" alt="Cliente disfrutando un cappuccino">
+          <div class="resena-texto">
+            <h3>María López</h3>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p>“El café es delicioso y el ambiente es muy acogedor. Saber que ayudo a los animales hace mi visita aún
+              más especial.”</p>
+          </div>
+        </article>
+        <article class="resena-card"><img src="assets/Reseña2.jpg" alt="Clienta con su perro">
+          <div class="resena-texto">
+            <h3>Camila Florentin</h3>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p>“Adopté a mi perrito aquí y no podría estar más feliz. El personal es increíble.”</p>
+          </div>
+        </article>
+        <article class="resena-card"><img src="assets/Reseña3.jpg" alt="Familia con su perro adoptado">
+          <div class="resena-texto">
+            <h3>Javier Cian</h3>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p>“Vinimos por un café y terminamos encontrando a nuestro nuevo compañero.”</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+      <p class="eyebrow">ESTAMOS PARA AYUDARTE</p>
+      <h2>¿Querés donar, adoptar o consultarnos?</h2>
+      <form action="https://formspree.io/f/xzeznoyo" method="POST" class="formulario" id="contact-form">
+        <label for="nombre">Nombre completo</label><input type="text" id="nombre" name="nombre" autocomplete="name"
+          required minlength="2">
+        <label for="email">Correo electrónico</label><input type="email" id="email" name="email" autocomplete="email"
+          required>
+        <label for="motivo">Motivo de contacto</label>
+        <select id="motivo" name="motivo" required>
+          <option value="adopcion">Quiero adoptar</option>
+          <option value="donacion">Quiero hacer una donación</option>
+          <option value="consulta">Tengo una consulta</option>
+        </select>
+        <label for="mensaje">Tu mensaje</label><textarea id="mensaje" name="mensaje" rows="4" required
+          minlength="10"></textarea>
+        <button type="submit" class="btn">Enviar mensaje</button>
+        <p class="form-note">El envío se gestiona mediante Formspree.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Puppaccino · Todos los derechos reservados.</p>
+    <p>📍 Cafetería solidaria · Argentina</p><a href="#contacto">Contactanos</a>
+  </footer>
+  <a href="#inicio" id="btn-subir" class="btn-subir" aria-label="Volver al inicio">↑</a>
+</body>
+
+</html>
